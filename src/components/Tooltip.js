@@ -1,16 +1,16 @@
 import React, { useState } from "react";
 
 const Tooltip = ({ text, children }) => {
-  const [showTooltip, setShowTooltip] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   return (
     <div
       className="tooltip"
-      onMouseEnter={() => setShowTooltip(true)}
-      onMouseLeave={() => setShowTooltip(false)}
+      onMouseEnter={() => setVisible(true)}
+      onMouseLeave={() => setVisible(false)}
     >
       {children}
-      {showTooltip && <div className="tooltiptext">{text}</div>}
+      {visible && <div className="tooltiptext">{text}</div>}
     </div>
   );
 };
